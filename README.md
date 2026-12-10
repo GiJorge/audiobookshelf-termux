@@ -4,7 +4,7 @@ Unofficial installer for running [Audiobookshelf](https://github.com/advplyr/aud
 
 Audiobookshelf is GPL-3.0. This repo only contains install scripts and a one-line patch; the server source is cloned from the official repo.
 
-**Status:** tested on a rooted Samsung S20 Ultra and not Rooted Samsung M30 : install, first start, library creation through `add-library.sh`, scan and playback. A fully clean-Termux install (no packages preinstalled) has not been tested yet.
+**Status:** tested on a rooted Samsung S20 Ultra and not Rooted Samsung M30 : install, first start, library creation through `add-library.sh`, scan and playback. Also tested from a clean Termux install on a non-rooted Samsung Galaxy A06 (no root needed for the default setup).
 
 ## Requirements
 
