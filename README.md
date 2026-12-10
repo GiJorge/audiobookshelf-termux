@@ -4,7 +4,7 @@ Unofficial installer for running [Audiobookshelf](https://github.com/advplyr/aud
 
 Audiobookshelf is GPL-3.0. This repo only contains install scripts and a one-line patch; the server source is cloned from the official repo.
 
-**Status:** tested manually on a rooted Samsung S20 Ultra. The install script itself has not yet been tested on a clean Termux install.
+**Status:** tested on a rooted Samsung S20 Ultra and not Rooted Samsung M30 : install, first start, library creation through `add-library.sh`, scan and playback. A fully clean-Termux install (no packages preinstalled) has not been tested yet.
 
 ## Requirements
 
@@ -29,6 +29,8 @@ Keep the screen on while it compiles. Then start the server:
 
 Open `http://localhost:13378` and create the admin account. From other devices on your Wi-Fi use `http://<phone-ip>:13378`.
 
+**Reinstalling:** the installer never deletes `~/abs/config`. If it already exists, your old users, libraries and progress are reused and you will not see the "create admin" screen. For a fresh server, move `~/abs/config` and `~/abs/metadata` aside first. The installer also refuses to run if `~/audiobookshelf` already exists.
+
 ## Add a library (no root)
 
 Without root, the web folder picker shows "No Folders Available" because Termux cannot list `/`. Create the library with the helper instead (after creating your admin account):
@@ -37,6 +39,13 @@ Without root, the web folder picker shows "No Folders Available" because Termux 
 termux-setup-storage
 bash audiobookshelf-termux/add-library.sh USERNAME PASSWORD ~/storage/shared/Audiobooks
 ```
+
+Notes:
+
+- `termux-setup-storage` asks `y/n` if `~/storage` already exists. Answer `y`; it does not delete your files.
+- Single-quote the password so the shell leaves special characters alone: `add-library.sh jo 'p@ss"word!' ~/storage/shared/Audiobooks`. A password containing a single quote must be written as `'it'\''s'`.
+- The helper creates the library with the folder watcher disabled. Scan manually after adding books. If your library shows the watcher still on, turn it off in the library settings.
+- Your password ends up in your shell history. Clear it with `history -c` if that matters.
 
 On an SD card, Termux can only write to `/storage/XXXX-XXXX/Android/data/com.termux/files/`. Turn off the folder watcher in the library settings and scan manually.
 
