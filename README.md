@@ -82,3 +82,9 @@ Notes: root-created files (such as `abs.pid`) are root-owned, which is normal. D
 - arm64 only.
 - Updating to a new Audiobookshelf version needs a new client build and a new release; the version is pinned in `install.sh`.
 - Back up `~/abs/config`: it holds your database and users.
+
+## License
+
+The scripts in this repository are released under the [MIT License](LICENSE).
+Audiobookshelf itself is licensed under GPL-3.0 and is cloned from the official
+repository at install time; it is not included here.
