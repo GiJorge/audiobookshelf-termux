@@ -10,8 +10,8 @@ Audiobookshelf is GPL-3.0. This repo only contains install scripts and a one-lin
 
 - Android phone, **arm64** (aarch64)
 - Termux from **F-Droid or GitHub** (not the Play Store version)
-- About 3 GB free space and a stable connection
-- Expect 15-30 minutes: SQLite is compiled on the phone
+- About 1 GB free space and a stable connection
+- The install takes a few minutes. If the prebuilt SQLite binding can't be used on your phone, the installer compiles it on-device instead (about 15-30 minutes, up to about 2 GB free space needed)
 
 ## Install
 
